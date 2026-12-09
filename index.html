@@ -33,6 +33,7 @@
 .report-hint a{text-decoration:underline;text-underline-offset:3px}
 .report-fallback{display:block;background:#f7f4ee;padding:30px;text-align:center}
 .report-feature+.project-info a{text-decoration:underline;text-underline-offset:3px}
+.featured-badge{position:absolute;top:clamp(12px,2vw,22px);left:clamp(12px,2vw,22px);z-index:5;background:var(--accent);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:7px 11px}
 #report-viewer:fullscreen{background:#e4e0d7;display:flex;flex-direction:column;justify-content:center}
 #report-viewer:fullscreen .report-stage{flex:1;display:grid;align-items:center;min-height:0}
 #report-viewer:fullscreen .report-toolbar{margin-top:0}
@@ -47,7 +48,7 @@
 <section class="wrap" id="work"><div class="section-head"><h2>Selected work.</h2><span class="small">01 — 05<br>Portfolio preview</span></div>
 <!-- Each project can be edited here. Replace the entire .project-art contents with an <img class="art-image" src="images/your-project.jpg" alt="Describe your project"> when real images are ready. -->
 <div class="projects">
-<article class="project"><div class="project-art art-1 report-feature"><section class="report-viewer" id="report-viewer" aria-label="Annual report interactive flipbook"><div class="report-stage" id="report-stage"><div id="report-book" aria-label="Annual report pages"></div><p id="report-status" role="status">Loading annual report…</p></div><div class="report-toolbar"><button type="button" id="report-prev" aria-label="Previous page" disabled>←</button><span id="report-count" aria-live="polite">—</span><button type="button" id="report-next" aria-label="Next page" disabled>→</button><button type="button" id="report-full" aria-label="Toggle full screen">⛶ Full screen</button></div><p class="report-hint" id="report-hint">Drag a page corner or use the arrow keys to turn pages.</p><noscript><p class="report-hint"><a href="Annual%20Report%20Cover.pdf">View original PDF ↗</a></p></noscript></section></div><div class="project-info"><div><h3>Annual report cover</h3><p>Publication design · Art direction · <a href="Annual%20Report%20Cover.pdf" target="_blank" rel="noopener">View original PDF ↗</a></p></div><span class="number">01</span></div></article>
+<article class="project"><div class="project-art art-1 report-feature"><section class="report-viewer" id="report-viewer" aria-label="Annual report interactive flipbook"><div class="report-stage" id="report-stage"><span class="featured-badge">Featured</span><div id="report-book" aria-label="Annual report pages"></div><p id="report-status" role="status">Loading annual report…</p></div><div class="report-toolbar"><button type="button" id="report-prev" aria-label="Previous page" disabled>←</button><span id="report-count" aria-live="polite">—</span><button type="button" id="report-next" aria-label="Next page" disabled>→</button><button type="button" id="report-full" aria-label="Toggle full screen">⛶ Full screen</button></div><p class="report-hint" id="report-hint">Drag a page corner or use the arrow keys to turn pages.</p><noscript><p class="report-hint"><a href="Annual%20Report%202026-Pages.pdf">View original PDF ↗</a></p></noscript></section></div><div class="project-info"><div><h3>Annual Report 2026</h3><p>Publication design · Art direction · <a href="Annual%20Report%202026-Pages.pdf" target="_blank" rel="noopener">View original PDF ↗</a></p></div><span class="number">01</span></div></article>
 <article class="project"><div class="project-art art-2" role="img" aria-label="Placeholder brand identity card"><div class="brand-card"><strong>Form.</strong><span>VISUAL IDENTITY</span></div><span class="sample">Placeholder artwork</span></div><div class="project-info"><div><h3>Brand identity</h3><p>Logo design · Visual systems</p></div><span class="number">02</span></div></article>
 <article class="project"><div class="project-art art-3" role="img" aria-label="Placeholder typographic campaign poster"><div class="poster"><span class="small">A visual campaign</span><big>MAKE<br>IT<br>MATTER.</big><em>Ideas in motion.</em></div><span class="sample">Placeholder artwork</span></div><div class="project-info"><div><h3>Campaigns &amp; communications</h3><p>Digital design · Creative strategy</p></div><span class="number">03</span></div></article>
 <article class="project"><div class="project-art art-4" role="img" aria-label="Placeholder website design mockup"><div class="screen"><div class="screen-top"><b>STUDIO /</b><span>WORK &nbsp; ABOUT</span></div><h3>A thoughtful digital experience.</h3><div class="screen-grid"><i></i><i></i><i></i></div></div><span class="sample">Placeholder artwork</span></div><div class="project-info"><div><h3>Web &amp; digital experiences</h3><p>Website design · UI design</p></div><span class="number">04</span></div></article>
@@ -63,7 +64,7 @@
 import * as pdf from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
 pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 const $=id=>document.getElementById(id);
-const source='Annual%20Report%20Cover.pdf';
+const source='Annual%20Report%202026-Pages.pdf';
 let flip;
 function mount(pages,w,h){
   if(flip){flip.destroy();flip=undefined}
@@ -114,7 +115,7 @@ async function loadPdf(){
       $('report-status').textContent='Rendering '+i+' / '+d.numPages;
       let p=await d.getPage(i),v=p.getViewport({scale:1});
       if(i===1)h=Math.round(w*v.height/v.width);
-      v=p.getViewport({scale:Math.min(2,1500/v.width)});
+      v=p.getViewport({scale:Math.min(2,1200/v.width)});
       let c=document.createElement('canvas');
       c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);
       await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
